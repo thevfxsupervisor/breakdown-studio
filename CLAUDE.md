@@ -72,3 +72,32 @@ and a `.footlinks` row in the footer. Keep those working; they are how the two p
 - Pushing may pick the wrong GitHub account from a cached Windows credential. Use
   `git -c credential.helper='!gh auth git-credential' push`.
 - Git Bash `tar` ignores `-a`; use `/c/Windows/System32/tar.exe` for a real zip.
+
+## Driving `bs_worker.py` in batch, from a script
+
+Three things bit a seat driving the worker over a folder of files in 2026-08. All three produced a
+*plausible* result rather than an error, which is why they are worth writing down.
+
+- **`--output-base` is the ROOT, and the worker appends the movie stem itself.** Passing an
+  already-stemmed directory yields `ROOT/stem/stem/`, and the next stage then looks for scenes in
+  the wrong place. The symptom is a stage reported as failed *that actually succeeded*.
+- **Do not reimplement `tc_to_id`. Import it.** Shot codes are `HHMMSSFF` where `FF` is a FRAME, so
+  a hand-rolled "strip the punctuation and take eight characters" gives `00000001` where the real
+  filename is `00000107`. A batch of 1,331 shots matched 26 of them.
+- **And pass the movie's REAL fps to it**, via `get_fps(movie)`. `tc_to_id` defaults to 24. One
+  delivery of 14 files contained five distinct frame rates (23.98, 24, 25, 29.97, 30), so a default
+  would have silently mis-named every shot in most of them.
+
+Because a join built on those codes can degrade silently, **assert the match rate and refuse to
+proceed below a floor**, and never let a deliberate filter (for example "skip shots under 0.8s")
+share a counter with an unexpected miss ("no thumbnail found"). Sharing one counter is what let a
+98% join failure read as a duration filter working correctly.
+
+**Detection: PySceneDetect substitutes for TransNetV2 with no code change.** `Scenes.csv` is the
+shared format and the header `transnet_detect.py` writes is the standard PySceneDetect one, so
+`python -m scenedetect ... detect-adaptive list-scenes` output is consumed by the later stages as
+is. Verified end to end. TransNetV2 is still expected to be better on soft cuts and dissolves.
+
+**`ffmpeg`/`ffprobe` must be on `PATH`.** The worker invokes them bare, including inside `get_fps`,
+so a script that shells out to the worker has to export the location or every fps read falls back
+to the default above.
