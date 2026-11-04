@@ -368,12 +368,12 @@
         breakdown of a feature in active production: four successive cuts, thousands of slate reads, and the
         final producer-approved master match as ground truth. (The production stays unnamed; the numbers don't.)</p></div>
     <div class="tiers" style="margin-top:26px;max-width:820px">
-      <div class="tier win"><span class="n mono">98%</span><div><b>Slate grammar</b><span>9,188 operator-verified burn-in reads across four cuts, parsed by the shipping grammar. The residue is OCR luck, not logic.</span></div></div>
+      <div class="tier win"><span class="n mono">98%</span><div><b>Slate grammar</b><span>9,188 operator-verified burn-in reads across four cuts, parsed by the shipping grammar. The residue is OCR luck, not logic. Measured on a real production's verified data, which is not shipped with the repo.</span></div></div>
       <div class="tier win"><span class="n mono">100%</span><div><b>Live OCR</b><span>EasyOCR on real frames vs the production reads, after the OCR-confusable substitution tier (s→5, o→0, &amp;→8) landed.</span></div></div>
       <div class="tier win"><span class="n mono">8/8</span><div><b>Boundary QC</b><span>Every production merge flag reproduced with zero false extras; one contradictory production flag handled more coherently.</span></div></div>
-      <div class="tier win"><span class="n mono">~95%</span><div><b>Cut-to-master match</b><span>The 1:1 matcher reproduces the producer-approved outcome on the achievable subset, zero uniqueness collisions. The last 5% is the supervisor's eye, by design.</span></div></div>
+      <div class="tier win"><span class="n mono">~95%</span><div><b>Cut-to-master match</b><span>The 1:1 matcher reproduces the producer-approved outcome on the achievable subset, zero uniqueness collisions. The last 5% is the supervisor's eye, by design. Measured on a real production's verified data, which is not shipped with the repo.</span></div></div>
       <div class="tier win"><span class="n mono">4 cuts</span><div><b>Chained revision test</b><span>Four successive cuts matched in sequence, master-style: the uniqueness invariant held on every transition and 90.8% of shot codes stayed stable across the whole chain, with every drift traced to a real editorial cause.</span></div></div>
-      <div class="tier"><span class="n mono">498</span><div><b>Tests, all green</b><span>Nine suites: frame math, grammar, repair logic, matcher invariants, installers, doctor. Plus an end-to-end sheet build verified idempotent: re-running updates in place, never duplicates.</span></div></div>
+      <div class="tier"><span class="n mono">494</span><div><b>Tests, all green</b><span>Nine suites: frame math, grammar, repair logic, matcher invariants, installers, doctor. Plus an end-to-end sheet build verified idempotent: re-running updates in place, never duplicates.</span></div></div>
     </div>
   </div>
 </section>

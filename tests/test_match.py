@@ -28,7 +28,7 @@ def check(name, cond, detail=""):
 # ================================================================================================
 # 1. parse_code / is_protected - basic parsing sanity
 # ================================================================================================
-check("parse_code standard", M.parse_code("SHW_0519_3_20") == (519, 3, 20), M.parse_code("SHW_0519_3_20"))
+check("parse_code standard", M.parse_code("SHW_0412_3_20") == (412, 3, 20), M.parse_code("SHW_0412_3_20"))
 check("parse_code any prefix", M.parse_code("XYZ_0001_1_010") == (1, 1, 10))
 check("parse_code garbage -> None", M.parse_code("not-a-code") is None)
 check("parse_code empty -> None", M.parse_code("") is None)
@@ -165,16 +165,16 @@ def test_ordinal_counter_drift():
     # 3rd->3rd IN COUNTER ORDER, i.e. by their own relative order, not by re-sorting to match
     # picture content. A 4th unrelated shot (879/01/080) exact-codes directly.
     new_shots = [
-        {"tcid": "a", "code": "SHW_0519_3_020", "order": 1},
-        {"tcid": "b", "code": "SHW_0519_3_030", "order": 2},
+        {"tcid": "a", "code": "SHW_0412_3_020", "order": 1},
+        {"tcid": "b", "code": "SHW_0412_3_030", "order": 2},
         {"tcid": "c", "code": "SHW_0879_1_080", "order": 3},
-        {"tcid": "d", "code": "SHW_0519_3_040", "order": 4},
+        {"tcid": "d", "code": "SHW_0412_3_040", "order": 4},
     ]
     master = [
-        {"row": 1, "code": "SHW_0519_3_010", "revision": ""},
-        {"row": 2, "code": "SHW_0519_3_020", "revision": ""},
+        {"row": 1, "code": "SHW_0412_3_010", "revision": ""},
+        {"row": 2, "code": "SHW_0412_3_020", "revision": ""},
         {"row": 3, "code": "SHW_0879_1_080", "revision": ""},
-        {"row": 4, "code": "SHW_0519_3_030", "revision": ""},
+        {"row": 4, "code": "SHW_0412_3_030", "revision": ""},
     ]
     matches, leftovers, omit = M.assign(new_shots, master)
     return matches, leftovers, omit
@@ -200,13 +200,13 @@ def test_ordinal_surplus_leftover():
     # The surplus new-cut piece must be left over as EXTRA (a candidate additional piece of an
     # existing, already-represented slate), not forced onto an already-claimed row.
     new_shots = [
-        {"tcid": "a", "code": "SHW_0519_3_010", "order": 1},
-        {"tcid": "b", "code": "SHW_0519_3_020", "order": 2},
-        {"tcid": "d", "code": "SHW_0519_3_030", "order": 3},   # surplus: 3rd piece, only 2 master slots
+        {"tcid": "a", "code": "SHW_0412_3_010", "order": 1},
+        {"tcid": "b", "code": "SHW_0412_3_020", "order": 2},
+        {"tcid": "d", "code": "SHW_0412_3_030", "order": 3},   # surplus: 3rd piece, only 2 master slots
     ]
     master = [
-        {"row": 1, "code": "SHW_0519_3_010", "revision": ""},
-        {"row": 2, "code": "SHW_0519_3_020", "revision": ""},
+        {"row": 1, "code": "SHW_0412_3_010", "revision": ""},
+        {"row": 2, "code": "SHW_0412_3_020", "revision": ""},
     ]
     matches, leftovers, omit = M.assign(new_shots, master)
     return matches, leftovers, omit

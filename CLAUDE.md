@@ -2,7 +2,7 @@
 
 Guidance for Claude Code working in this repo. Read `STATE.md` first for current status.
 
-Fleet-wide rules come from the global `C:\Users\geoff\.claude\CLAUDE.md`. Do not restate them here.
+Fleet-wide rules come from the maintainer's global config. Do not restate them here.
 
 ## What this is
 
@@ -20,11 +20,9 @@ packaged Windows build. It grew out of a real production pipeline and was generi
 Everything here is world-readable including git history. No client or show names, no real sheet IDs,
 no real shot codes, no personal paths. The generic shot prefix is `SHW_`, never the client's.
 
-**Sample data must be synthetic and must stay synthetic.** On 2026-08-05 the landing page was found
-to be using **real production slates** (0884, 0885, 0519, 0932, 0940, 0958, 0053) paired with their
-real takes, timecodes and VFX notes. They were replaced with a `9xxx` range, which cannot collide
-because the real show's slates are all `0xxx`. The data block in `site/index.html` carries a comment
-saying so. Never paste real breakdown rows in here, not even as a convincing demo.
+**Sample data must be synthetic and must stay synthetic.** The landing page once used real
+production rows by mistake. All examples now use invented slates only (the demo strip uses a `9xxx`
+range). The data block in `site/index.html` carries a comment saying so. Never paste real breakdown rows in here, not even as a convincing demo.
 
 ## The landing page and how it actually deploys
 
@@ -61,7 +59,8 @@ and a `.footlinks` row in the footer. Keep those working; they are how the two p
   `importlib` must be added to `HIDDEN_IMPORTS` in the PyInstaller spec or the exe breaks.
 - `config.json` holds all paths and interpreters and is **gitignored** (it contains Geoff's real
   paths). `config.example.json` is the shipped template.
-- Tests: 498 across 9 suites, stdlib only. Run them before any release.
+- Tests: 494 assertions across 9 suites. Run `python tests/run_all.py` before any release. The tests
+  need the worker requirements (Pillow and numpy); the modules themselves are mostly stdlib.
 - `ai_kit/` is the differentiator: a generic project brief plus judgment skills for a briefed AI
   assistant. It ships with `SHW_` codes and no client data.
 

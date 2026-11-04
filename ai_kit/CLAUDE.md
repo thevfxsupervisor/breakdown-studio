@@ -199,7 +199,7 @@ Judgment-support modules (shipped, each a CLI + library, all dry-run by default)
   ordinal → slate/take → visual-for-slate-less, CLIP optional with hash fallback), uniqueness check that
   fails loudly, the invisible-VFX audit, cut-diff, and FPS-mismatch guard.
 These do the *mechanics* of the judgment work; the decisions stay with the operator + you. Regression-
-tested against four cuts of a real feature (9k+ verified slate reads; the matcher reproduces the
+tested against four cuts of a real feature (9k+ verified slate reads, measured on a real production's data that is not shipped with this repo; the matcher reproduces the
 production outcome to ~95% with the remainder being operator picture-judgment, by design; code
 identity held stable across the full four-cut chain at 90.8% with every drift traced to a real
 editorial cause).
