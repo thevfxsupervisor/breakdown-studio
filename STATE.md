@@ -29,7 +29,9 @@ distribution and Geoff-gated decisions. Last functional commits on `main`: 2026-
 
 1. **Git history rewrite.** Earlier commits (and the `gh-pages` branch) still contain real production
    slates, takes, timecodes and notes in the old demo data block. Options: filter-repo plus force-push
-   (breaks clones and the v1.0.0 tag SHA) or accept and record the residual risk. Not decided.
+   (breaks clones and the v1.0.0 tag SHA) or accept and record the residual risk. **DECIDED
+   2026-11-04 (Geoff): leave history alone, residual risk accepted.** No show or client name appears
+   anywhere, so the numbers cannot be tied to a show without outside knowledge. Do not rewrite.
 2. **`gh-pages` branch** is stale and vestigial (Pages deploys from the Actions workflow on `main`,
    but the Pages source field still reads `gh-pages`). Deleting it needs Geoff's OK; it does not
    remove the history issue because `main` holds the same commits.
